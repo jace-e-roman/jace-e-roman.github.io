@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>qevora.news</title><link>https://jace-e-roman.github.io/</link><description>Short, plain stories about research integrity, AI and software from qevora, with the sources and the limits.</description><language>en</language><atom:link href="https://jace-e-roman.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>qevora.news</title><link>https://jace-e-roman.github.io/</link><description>Short, plain stories about research, AI, medicine and software from qevora, with the sources and the limits.</description><language>en</language><atom:link href="https://jace-e-roman.github.io/feed.xml" rel="self" type="application/rss+xml"/>
 <item><title>500 papers published numbers a computer made up</title><link>https://jace-e-roman.github.io/random-numbers-as-data/</link><guid>https://jace-e-roman.github.io/random-numbers-as-data/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>Research integrity</category><description>Blacklight Science scanned more than a million papers for the fingerprints of random number generators. You can try the trick behind it here.</description><content:encoded>&lt;p&gt;On December 10, a group called Blacklight Science &lt;a href=&quot;https://blacklight.science/posts/papers-report-rng-data/&quot;&gt;published a list of 500 papers&lt;/a&gt;. In each one, numbers presented as measurements match what a common random number generator puts out.&lt;/p&gt;
 &lt;p&gt;They looked for this in the source data of more than a million papers. Most of the matches they found had a good explanation, such as a simulation the paper described. The 500 are cases where they found no statement that the numbers were simulated.&lt;/p&gt;
 &lt;h2&gt;Why this can be checked at all&lt;/h2&gt;
@@ -21,6 +21,59 @@
 &lt;h3&gt;Sources&lt;/h3&gt;
 &lt;ul&gt;
 &lt;li&gt;Blacklight Science, &lt;a href=&quot;https://blacklight.science/posts/papers-report-rng-data/&quot;&gt;Hundreds of papers report randomly generated numbers as data&lt;/a&gt;, December 10, 2026. The page has been updated since, including author responses. Read December 29, 2026.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded></item>
+<item><title>AI helped doctors spot rare diseases. It also made them too sure</title><link>https://jace-e-roman.github.io/ai-rare-disease-doctors/</link><guid>https://jace-e-roman.github.io/ai-rare-disease-doctors/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>AI in medicine</category><description>In a randomized trial, doctors using an open AI model found the right rare disease far more often. When they were wrong, they were also more confident.</description><content:encoded>&lt;p&gt;Rare diseases are hard to diagnose, partly because a doctor may never have seen one before. A study published in &lt;em&gt;Nature Medicine&lt;/em&gt; on December 9 tested whether an AI model could help.&lt;/p&gt;
+&lt;p&gt;The model is called RaDaR, short for Rare Disease Navigator. Its makers trained it on about 49,000 public case reports and 105,000 synthetic ones. They also released it for anyone to download.&lt;/p&gt;
+&lt;h2&gt;The test&lt;/h2&gt;
+&lt;p&gt;The trial enrolled 84 doctors from 28 hospitals, and 76 finished it. Each doctor worked through five real past cases from a hospital’s rare disease records. One group could search the internet. The other could search the internet and ask RaDaR.&lt;/p&gt;
+&lt;p&gt;A doctor got a case right if the confirmed disease was on their list of possible diagnoses.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;See the figure on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The AI group was right 49% of the time, compared with 28% for the internet group. Both groups took just under four minutes per case, so the gain didn’t cost extra time.&lt;/p&gt;
+&lt;h2&gt;The catch&lt;/h2&gt;
+&lt;p&gt;The researchers also asked doctors how sure they were. In the cases doctors got wrong, the internet group felt confident 27% of the time. The AI group felt confident 66% of the time.&lt;/p&gt;
+&lt;p&gt;That matters because a doctor who feels sure may stop looking. The authors say this could send someone down the wrong path and make a diagnosis take longer.&lt;/p&gt;
+&lt;p&gt;This part was an extra analysis, not the main goal of the trial. It’s a warning sign that needs its own study.&lt;/p&gt;
+&lt;h2&gt;What this doesn’t show&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;It wasn’t tested on patients in a clinic.&lt;/strong&gt; Doctors read written cases from the past, so we don’t know if anyone gets diagnosed sooner.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;Half the answers were still wrong.&lt;/strong&gt; Even with the AI, doctors missed the disease in about half the cases.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The trial didn’t compare it with other AI models.&lt;/strong&gt; It shows RaDaR beat internet search alone. It doesn’t show it’s better than another chatbot.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;There are gaps.&lt;/strong&gt; The authors say nearly 2,000 rare diseases aren’t in its training data.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2&gt;Why it’s worth watching&lt;/h2&gt;
+&lt;p&gt;The useful question for medical AI is changing from “is the model right?” to “what happens to the person using it?” Here, the same tool made doctors better and made their mistakes feel more certain. A good design has to deal with both.&lt;/p&gt;
+&lt;h3&gt;Sources&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Chen and others, &lt;a href=&quot;https://www.nature.com/articles/s41591-026-04765-0&quot;&gt;A reasoning large language model for rare-disease diagnosis: a randomized AI physician-assistance trial&lt;/a&gt;, &lt;em&gt;Nature Medicine&lt;/em&gt;, December 9, 2026.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://huggingface.co/sczzz/RaDaR-32B&quot;&gt;RaDaR model files&lt;/a&gt; on Hugging Face.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded></item>
+<item><title>A drug designed with AI has reached its final test</title><link>https://jace-e-roman.github.io/ai-designed-drug-final-test/</link><guid>https://jace-e-roman.github.io/ai-designed-drug-final-test/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>AI in medicine</category><description>A new trial will test rentosertib in about 320 people with a deadly lung disease. The early trial was promising but very small.</description><content:encoded>&lt;p&gt;In September, the first patient took a dose in a Phase 3 trial of rentosertib, a once-daily drug for a lung disease called idiopathic pulmonary fibrosis, or IPF. Phase 3 is the large test a drug usually has to pass before regulators will consider approving it.&lt;/p&gt;
+&lt;p&gt;Insilico Medicine, the company behind it, says this is the first Phase 3 trial of a drug made with generative AI.&lt;/p&gt;
+&lt;h2&gt;What AI did&lt;/h2&gt;
+&lt;p&gt;IPF scars the lungs and makes it harder and harder to breathe. Current drugs can slow it down, but none reverse it.&lt;/p&gt;
+&lt;p&gt;AI was used in two steps. First, it helped pick the target, a protein called TNIK that is linked to scarring. Then it helped design a molecule to block that protein. After that, the drug has to go through the same human trials as any other.&lt;/p&gt;
+&lt;h2&gt;What the early trial found&lt;/h2&gt;
+&lt;p&gt;An earlier trial, published in &lt;em&gt;Nature Medicine&lt;/em&gt; in 2025, gave 71 people one of three doses or a placebo for 12 weeks. Its main goal was safety. It also measured how much air people could breathe out, which is a common way to track IPF.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;See the figure on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;People on the highest dose could breathe out about 98 milliliters more than at the start. People on the placebo lost about 20.&lt;/p&gt;
+&lt;p&gt;The lines on the chart show the uncertainty, and they’re wide. Only 18 people took that dose and 17 took the placebo, and the two ranges overlap. Some people also stopped treatment, most often because of liver problems or diarrhea.&lt;/p&gt;
+&lt;h2&gt;What happens next&lt;/h2&gt;
+&lt;p&gt;The new trial plans to enroll 320 people in China and follow them for 52 weeks. The extra time matters, because 12 weeks is short for a disease that gets worse over years. The main measure is how fast people lose lung capacity.&lt;/p&gt;
+&lt;p&gt;The registry lists October 2029 as the estimated date for the main results.&lt;/p&gt;
+&lt;h2&gt;What this doesn’t show&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;We don’t know if it works yet.&lt;/strong&gt; Many drugs look good in small trials and fail in large ones.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;The company ran the early trial.&lt;/strong&gt; Several authors work there. That’s normal for drug trials, but it’s worth knowing.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;One drug can’t prove AI finds better drugs.&lt;/strong&gt; That takes many drugs and a fair comparison with the usual way.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;If it works, it would be real evidence that AI can help find both a new target and a new medicine. If it fails, that’s worth knowing too.&lt;/p&gt;
+&lt;h3&gt;Sources&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Insilico Medicine, &lt;a href=&quot;https://insilico.com/news/isn1009261-insilico-medicine-doses-first-patient-genesis-ipf-3&quot;&gt;first patient dosed in GENESIS-IPF-3&lt;/a&gt;, September 2026. This is a company announcement.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://clinicaltrials.gov/study/NCT07687459&quot;&gt;Phase 3 trial record, NCT07687459&lt;/a&gt;, ClinicalTrials.gov. Read December 29, 2026.&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;https://doi.org/10.1038/s41591-025-03743-2&quot;&gt;The Phase 2a trial of rentosertib&lt;/a&gt;, &lt;em&gt;Nature Medicine&lt;/em&gt;, 2025.&lt;/li&gt;
 &lt;/ul&gt;
 </content:encoded></item>
 <item><title>How to catch a random number generator in a spreadsheet</title><link>https://jace-e-roman.github.io/checking-for-random-numbers/</link><guid>https://jace-e-roman.github.io/checking-for-random-numbers/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>Engineering</category><description>Inside the new check in qevora Studio, including how we tested it and what it still misses.</description><content:encoded>&lt;p&gt;qevora Studio 0.5.1 has a new check in its data integrity audit. Give it a table and it tells you if a column matches the output of a common random number generator. It runs on your own Mac.&lt;/p&gt;
