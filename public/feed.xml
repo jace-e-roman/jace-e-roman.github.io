@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>qevora.news</title><link>https://jace-e-roman.github.io/</link><description>Short, plain stories about research integrity, AI and software from qevora, with the sources and the limits.</description><language>en</language><atom:link href="https://jace-e-roman.github.io/feed.xml" rel="self" type="application/rss+xml"/>
+<item><title>500 papers published numbers a computer made up</title><link>https://jace-e-roman.github.io/random-numbers-as-data/</link><guid>https://jace-e-roman.github.io/random-numbers-as-data/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>Research integrity</category><description>Blacklight Science scanned more than a million papers for the fingerprints of random number generators. You can try the trick behind it here.</description><content:encoded>&lt;p&gt;On December 10, a group called Blacklight Science &lt;a href=&quot;https://blacklight.science/posts/papers-report-rng-data/&quot;&gt;published a list of 500 papers&lt;/a&gt;. In each one, numbers presented as measurements match what a common random number generator puts out.&lt;/p&gt;
+&lt;p&gt;They looked for this in the source data of more than a million papers. Most of the matches they found had a good explanation, such as a simulation the paper described. The 500 are cases where they found no statement that the numbers were simulated.&lt;/p&gt;
+&lt;h2&gt;Why this can be checked at all&lt;/h2&gt;
+&lt;p&gt;Computers don’t roll real dice. A random number generator starts from a number called a &lt;strong&gt;seed&lt;/strong&gt; and follows a formula. The results look random, but the same seed gives the same numbers in the same order, every time, on every computer.&lt;/p&gt;
+&lt;p&gt;Try it. This is the generator Python uses.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;See the figure on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;People pick the same few seeds over and over: 0, 1, 42, 123. So you can generate those lists ahead of time and look for them in published data.&lt;/p&gt;
+&lt;h2&gt;What a match looks like&lt;/h2&gt;
+&lt;p&gt;One example on the list is a 2026 paper about athletes running 3,000 meters. Blacklight reports that its 15 oxygen readings equal &lt;code&gt;3.58 + 0.25 × z&lt;/code&gt;, to 14 decimal places. Here &lt;code&gt;z&lt;/code&gt; is just the first 15 numbers from NumPy’s normal generator with seed 42. They put the odds of that happening by chance at around 1 in 10&lt;sup&gt;200&lt;/sup&gt;.&lt;/p&gt;
+&lt;h2&gt;What a match doesn’t tell you&lt;/h2&gt;
+&lt;p&gt;It doesn’t tell you why. A placeholder might have been left in a file, or a simulation might never have been labeled. Someone might have made the data up. Blacklight says it doesn’t know how the numbers came to be in each paper.&lt;/p&gt;
+&lt;p&gt;The group also says its scan only covers common generators with fixed seeds, in journals whose source data it could reach. Finding nothing doesn’t prove a dataset is real.&lt;/p&gt;
+&lt;h2&gt;If you publish data&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Label simulated and placeholder numbers in the file itself, not only in your notes.&lt;/li&gt;
+&lt;li&gt;Keep the first raw export from the instrument, untouched.&lt;/li&gt;
+&lt;li&gt;Check your own files before you submit. &lt;a href=&quot;https://jace-e-roman.github.io/checking-for-random-numbers/&quot;&gt;The next story&lt;/a&gt; covers how we built a check that does this.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h3&gt;Sources&lt;/h3&gt;
+&lt;ul&gt;
+&lt;li&gt;Blacklight Science, &lt;a href=&quot;https://blacklight.science/posts/papers-report-rng-data/&quot;&gt;Hundreds of papers report randomly generated numbers as data&lt;/a&gt;, December 10, 2026. The page has been updated since, including author responses. Read December 29, 2026.&lt;/li&gt;
+&lt;/ul&gt;
+</content:encoded></item>
+<item><title>How to catch a random number generator in a spreadsheet</title><link>https://jace-e-roman.github.io/checking-for-random-numbers/</link><guid>https://jace-e-roman.github.io/checking-for-random-numbers/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>Engineering</category><description>Inside the new check in qevora Studio, including how we tested it and what it still misses.</description><content:encoded>&lt;p&gt;qevora Studio 0.5.1 has a new check in its data integrity audit. Give it a table and it tells you if a column matches the output of a common random number generator. It runs on your own Mac.&lt;/p&gt;
+&lt;p&gt;Here’s how it works, and where it stops working.&lt;/p&gt;
+&lt;h2&gt;The idea&lt;/h2&gt;
+&lt;p&gt;A generator with a known seed always produces the same list. If a column of “measurements” is that list, stretched and shifted into a sensible range, then a straight line maps one onto the other almost perfectly.&lt;/p&gt;
+&lt;p&gt;So the check doesn’t need to guess the average or the spread. It slides your column along each known list and asks how well a straight line fits.&lt;/p&gt;
+&lt;pre tabindex=&quot;0&quot;&gt;&lt;code&gt;seeds = range(1001)            # plus years and favorites like 1234, 31337
+for seed in seeds:
+    draws = generator(seed, 2000)
+    for start in range(len(draws) - n):
+        fit = r_squared(column, draws[start:start + n])&lt;/code&gt;&lt;/pre&gt;&lt;p&gt;This is a simplified version. The real one compares many seeds at once, and it allows for all the comparisons it makes, because if you try millions of pairs some will look close by luck.&lt;/p&gt;
+&lt;h2&gt;What it covers&lt;/h2&gt;
+&lt;div class=&quot;table&quot; tabindex=&quot;0&quot; role=&quot;region&quot; aria-label=&quot;Table&quot;&gt;&lt;table&gt;
+&lt;thead&gt;
+&lt;tr&gt;
+&lt;th&gt;Generator&lt;/th&gt;
+&lt;th&gt;Normal&lt;/th&gt;
+&lt;th&gt;Uniform&lt;/th&gt;
+&lt;/tr&gt;
+&lt;/thead&gt;
+&lt;tbody&gt;&lt;tr&gt;
+&lt;td&gt;NumPy&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;Python&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;R&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+&lt;td&gt;MATLAB&lt;/td&gt;
+&lt;td&gt;No&lt;/td&gt;
+&lt;td&gt;Yes&lt;/td&gt;
+&lt;/tr&gt;
+&lt;/tbody&gt;&lt;/table&gt;
+&lt;/div&gt;&lt;p&gt;It tries about 1,060 seeds and the first 2,000 numbers from each. It needs at least 10 values, in their original order.&lt;/p&gt;
+&lt;h2&gt;How we tested it&lt;/h2&gt;
+&lt;p&gt;&lt;em&gt;See the figure on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The first group shows it can find what it’s looking for. The other two matter just as much, because a check that accuses honest data is worse than no check.&lt;/p&gt;
+&lt;h2&gt;What it misses&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Data that was shuffled or sorted after it was generated.&lt;/li&gt;
+&lt;li&gt;Unusual seeds, or numbers from deep into the list.&lt;/li&gt;
+&lt;li&gt;MATLAB’s normal generator, which the 2021 &lt;em&gt;Nature&lt;/em&gt; example in Blacklight’s report used.&lt;/li&gt;
+&lt;li&gt;Data made up in any other way.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;A pass means “no match with these generators”, and nothing more. A match isn’t proof of intent either. The report names the generator, the seed and the starting position, so anyone can repeat the result.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://qevora.dev/integrity/&quot;&gt;See the integrity tools on qevora.dev&lt;/a&gt;&lt;/p&gt;
+</content:encoded></item>
+<item><title>We let an AI say “I can’t tell”, and it got more right</title><link>https://jace-e-roman.github.io/letting-ai-say-it-cant-tell/</link><guid>https://jace-e-roman.github.io/letting-ai-say-it-cant-tell/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>AI agents</category><description>Same small model, same 200 test cases. Organizing the evidence first took serious errors from 12 to 0.</description><content:encoded>&lt;p&gt;Real records are messy. Some are out of date and some contradict each other. Some are missing. An AI agent that has to give an answer anyway will give one, and it will often sound sure.&lt;/p&gt;
+&lt;p&gt;AEGIS is a research project that tests a different setup. The agent can pass a case to a person when the records can’t settle it, and that counts as correct when it’s the right call.&lt;/p&gt;
+&lt;h2&gt;The test&lt;/h2&gt;
+&lt;p&gt;There were 200 made-up scenarios the system had never been tuned on. Each one went to the same small model, Qwen3 4B, running on a Mac. It was run two ways:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Agent alone.&lt;/strong&gt; The model reads the records and decides.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;With organized evidence.&lt;/strong&gt; The records are sorted first: where each came from, which is newer, which one replaces another. Then the model decides.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;em&gt;See the figure on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;A “serious error” here means a wrong answer given with high confidence, or given when the records couldn’t settle the case.&lt;/p&gt;
+&lt;h2&gt;What changed&lt;/h2&gt;
+&lt;p&gt;The model itself didn’t change. What changed was how the evidence reached it. It answered more cases by itself, 56 instead of 35, and none of those 56 answers was wrong.&lt;/p&gt;
+&lt;p&gt;It still passed 144 of the 200 cases to a person. That was the right call in 78 of them. The other 66 could have been answered from the records, which is why the total is 67% and not higher.&lt;/p&gt;
+&lt;h2&gt;What this doesn’t show&lt;/h2&gt;
+&lt;p&gt;The scenarios are synthetic: fictional depot ledgers and document timelines, all noncombat. This is one small model on one set of tests. It says nothing yet about real records or larger models.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/jace-e-roman/aegis&quot;&gt;Read the code and manuscript on GitHub&lt;/a&gt;&lt;/p&gt;
+</content:encoded></item>
+<item><title>The result I took back</title><link>https://jace-e-roman.github.io/the-result-i-took-back/</link><guid>https://jace-e-roman.github.io/the-result-i-took-back/</guid><pubDate>Tue, 29 Dec 2026 12:00:00 GMT</pubDate><category>Machine learning</category><description>A neural network looked bad at predicting drug toxicity. Then I ran the same code 21 more times.</description><content:encoded>&lt;p&gt;I compared several models on ClinTox, a public dataset of drugs labeled by whether they failed trials for toxicity. A graph neural network scored far below the simpler models, and I reported that they beat it.&lt;/p&gt;
+&lt;p&gt;I’ve withdrawn that claim. Here is why.&lt;/p&gt;
+&lt;h2&gt;Same code, different answer&lt;/h2&gt;
+&lt;p&gt;Training a neural network involves chance, and a seed controls it. My first result came from one run. I reran the same model on the same data with the same settings 21 times, changing only the seed.&lt;/p&gt;
+&lt;p&gt;&lt;em&gt;See the figure on the site.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;The score is average precision, where higher is better and 1 is perfect. My original numbers sat below the lowest rerun on one test, and near the bottom on the other. I still don’t know exactly what went wrong in the original run.&lt;/p&gt;
+&lt;h2&gt;What I can still say&lt;/h2&gt;
+&lt;p&gt;XGBoost, a simpler model, has the best single scores: 0.523 on the random split and 0.392 on the harder one. But the neural network’s scores swing so much from run to run, with only ten toxic drugs in each test set, that I can’t say which model is really better.&lt;/p&gt;
+&lt;p&gt;The simpler models gave exactly the same results when I reran them.&lt;/p&gt;
+&lt;h2&gt;The data had a problem too&lt;/h2&gt;
+&lt;p&gt;Nineteen molecules appeared twice in the dataset, and every pair had conflicting labels: toxic in one row, not toxic in the other. Removing them raised the average score by 0.081 on the random split, a bigger gap than the one between the simpler models. Removing them also changed which molecules were tested, so part of that gap may come from the test itself.&lt;/p&gt;
+&lt;h2&gt;What I do now&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;Run anything with a seed many times, and report the range.&lt;/li&gt;
+&lt;li&gt;Look for duplicates before training, not after.&lt;/li&gt;
+&lt;li&gt;Keep the wrong result on file, next to the note that corrects it.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This study predicts a benchmark label. It doesn’t tell you whether a drug is safe.&lt;/p&gt;
+&lt;p&gt;&lt;a href=&quot;https://github.com/jace-e-roman/AI-Drug-Discovery-ClinTox&quot;&gt;Read the code and paper on GitHub&lt;/a&gt;&lt;/p&gt;
+</content:encoded></item>
+</channel></rss>

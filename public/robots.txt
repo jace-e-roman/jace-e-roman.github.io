@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jace-e-roman.github.io/sitemap.xml
